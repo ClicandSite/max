@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#120d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Max"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="max.webmanifest"><meta name="build" content="e9aad263a2"><title>🍀Max🍀</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#120d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Max"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="max.webmanifest"><meta name="build" content="55293483cf"><title>🍀Max🍀</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#120d16;--pan:#1e1725;--pan2:#2a2133;--ink:#f8f3fb;--mute:#b5a9bf;--line:#3a2f45;--or:#ffcb45;--up:#3fe0a0;--dn:#ff6b6b;--acc:var(--or)}
@@ -76,7 +76,7 @@ header .w{flex-wrap:wrap}#fin{font-weight:800;color:var(--ink)}a{color:var(--or)
 <div id="calc" class="pan"><label for="pe">Ton prix d'entrée dans MetaTrader</label><p class="mu" style="margin-top:0"><small>Tape le prix auquel tu es entré : je te donne l'objectif et le stop à saisir.</small></p><input id="pe" inputmode="decimal" autocomplete="off" placeholder="Ex. 3602,50"><p id="res"></p></div>
 <h2>Les derniers signaux</h2><div id="sig" class="pan"></div>
 <h2>Ce que ça vaut</h2><p id="vaut"></p><p>Reste en démo tant que les vrais signaux n'ont pas confirmé.</p>
-<p class="mu"><small>Cours : Binance pour l'or, l'argent, le yen et le bitcoin, ramenés au prix au comptant ; Kraken pour les autres devises. Graphique : TradingView. Tout est lu directement par cet ordinateur. Le prix affiché est neutre, ton courtier ajoute son spread. Montants à 0,01 lot : 1 once d'or, 50 onces d'argent, 1 000 unités de devise, 0,01 bitcoin (vérifie chez ton courtier). Rien n'est acheté ni vendu à ta place. Version journée du 23/12.</small></p></div></section><section id="v-foot" hidden><div class="w"><div id="ligues" role="group" aria-label="Championnat"></div><div id="fh"></div>
+<p class="mu"><small>Cours : Binance pour l'or, l'argent, le yen et le bitcoin, ramenés au prix au comptant ; Kraken pour les autres devises. Graphique : TradingView. Tout est lu directement par cet ordinateur. Le prix affiché est neutre, ton courtier ajoute son spread. Montants à 0,01 lot : 1 once d'or, 50 onces d'argent, 1 000 unités de devise, 0,01 bitcoin (vérifie chez ton courtier). Rien n'est acheté ni vendu à ta place. Version stable du 23/12.</small></p></div></section><section id="v-foot" hidden><div class="w"><div id="ligues" role="group" aria-label="Championnat"></div><div id="fh"></div>
 <div id="fc"></div><div id="fl"></div><h2>Le bilan des pronos</h2><div id="fb" class="pan"></div><h2>Les derniers résultats</h2><div id="fr" class="pan"></div>
 <h2>Ce que ça vaut</h2><p>J'ai testé sur 9 331 matchs, 5 saisons des 6 championnats. Les favoris à 65 % de chances ou plus gagnent <b>77 %</b> du temps. À la cote moyenne, on finit à peu près à zéro : +0,5 % des mises, avec une marge d'erreur de 3 %. Jouer le favori de tous les matchs fait perdre 2,5 %.</p>
 <p><b>Ce qui fait perdre :</b> les paris « bonne affaire » contre les bookmakers, trouvés par calcul. Ils ont perdu 15 à 20 % des mises. Cette page n'en propose donc pas.</p>
@@ -126,9 +126,11 @@ function moteur(b,s){const L=b.length,T=[],atr=[],a=[],z=[];if(L<260)return null
     if(t.x!=null){t.why=t.x===t.tp?'tp':t.x===t.sl?'sl':'temps';t.g=d*(t.x-E)-X.frais;t.f=b[k].t}T.push(t);if(t.x==null)break;i=Math.max(k,i+1)}
   const[h,l]=bo(L-1),y=L-2,c=b[y].c;const s0=a[y]>z[y]&&c>z[y]?1:a[y]<z[y]&&c<z[y]?-1:0,g=s.fil?grande(b[L-1].t):null;return{T,haut:h,bas:l,sens:g!=null&&g!==s0?0:s0,brut:s0,atr:atr[y]}}
 self.moteur=moteur;
-// Les mouvements viennent de Binance (continu), le niveau vient de l'or au comptant (gold-api.com), relu toutes les 10 s.
+// Les mouvements viennent de Binance (continu), le niveau vient de l'or au comptant (gold-api.com).
 let di=null,dis=[];const H=[];
-function chargeNiv(){di=null;dis=[];H.length=0;comptant.t=0;if(!X.niv)return;try{const c=JSON.parse(localStorage.getItem('niv'+mk)||'null');if(c&&Date.now()-c.t<7*864e5)di=c.v}catch{}}
+function chargeNiv(){di=null;dis=[];H.length=0;comptant.t=0;if(!X.niv)return;try{const q=JSON.parse(localStorage.getItem('rel'+mk)||'[]');if(Array.isArray(q))dis=q.filter(e=>Date.now()-e[0]<1728e5&&isFinite(e[1]));if(dis.length){di=milieu(dis);return}const c=JSON.parse(localStorage.getItem('niv'+mk)||'null');if(c&&Date.now()-c.t<7*864e5)di=c.v}catch{}}
+// Un relevé seul de l'or au comptant se trompe de 3 $ : on prend le milieu des 240 derniers, gardés 2 jours d'une visite à l'autre. Sinon les niveaux sautent.
+function milieu(L){const v=L.map(e=>e[1]).sort((a,b)=>a-b),m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2}
 const K=()=>di||0,brut=()=>vif??B['5m'].at(-1)?.c;
 function note(){const p=brut();if(p){H.push([now(),p]);if(H.length>2000)H.splice(0,500)}}
 function decale(m){const k=K();return m&&{...m,haut:m.haut+k,bas:m.bas+k,T:m.T.map(t=>({...t,e:t.e+k,sl:t.sl+k,tp:t.tp+k}))}}
@@ -138,7 +140,7 @@ async function comptant(){if(!X.niv||!ouvert(now())&&di!=null)return;const g=gen
     if(g!==gen||!(p>0)||!brut()||now()-t>12e4)return;
   // On compare au prix du même instant, sinon on mesurerait le mouvement et pas l'écart.
   let b=brut();if(H.length&&H[0][0]<=t)for(let i=H.length-1;i>=0;i--)if(H[i][0]<=t){b=H[i][1];break}
-  if(Math.abs(p-b)>b*.02||comptant.t===t)return;comptant.t=t;dis.push(p-b);dis=dis.slice(-9);di=[...dis].sort((a,b)=>a-b)[dis.length>>1];try{localStorage.setItem('niv'+mk,JSON.stringify({v:di,t:Date.now()}))}catch{}sale=true}catch(e){console.error(e)}}
+  if(Math.abs(p-b)>b*.02||comptant.t===t)return;comptant.t=t;dis.push([Date.now(),+(p-b).toPrecision(8)]);dis=dis.slice(-240);const nv=milieu(dis);if(di==null||dis.length>=5)di=nv;try{localStorage.setItem('rel'+mk,JSON.stringify(dis))}catch{}sale=true}catch(e){console.error(e)}}
 
 $('cr').innerHTML=[...Array(25)].map((_,i)=>`<line x1="${i%6?46:42}" y1="160" x2="54" y2="160" transform="rotate(${i*7.5} 160 160)"/>`).join('');
 function jauge(z,px){const q=Math.min(.98,Math.max(.02,.16+.68*(px-z.a)/(z.b-z.a)));$('aig').style.transform=`rotate(${180*q}deg)`;const h=(e,[a,b],on)=>{e.innerHTML=`${a}<b>${b}</b>`;e.style.opacity=on?1:.5};h($('b1'),z.l,z.s==null||z.s<0);h($('b2'),z.r,z.s==null||z.s>0)}
