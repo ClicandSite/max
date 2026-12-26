@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#120d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Max"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="max.webmanifest"><meta name="build" content="ea427f4753"><title>🍀Max🍀</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#120d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Max"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="max.webmanifest"><meta name="build" content="e5940ee068"><title>🍀Max🍀</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#120d16;--pan:#1e1725;--pan2:#2a2133;--ink:#f8f3fb;--mute:#b5a9bf;--line:#3a2f45;--or:#ffcb45;--up:#3fe0a0;--dn:#ff6b6b;--acc:var(--or)}
@@ -504,7 +504,7 @@ function deux(x,H=(x.top||[]).filter(h=>h.p)){const a=k=>x.pa?x.pa.includes(k):/
   if(a('COUPLE_PLACE')&&x.np>=8&&H[1])L.push({k:'COUPLE_PLACE',t:'Couplé placé',h:[H[0],H[1]],b:'Les deux doivent finir dans les 3 premiers',f:4,s:1});return L}
 // Le prono, sur toutes les courses. Un seul conseil : l'œil, sinon la plus forte baisse à cote 3-8 (3-6 à moins de 8 partants), sinon celui des deux premiers dont la cote tient le mieux.
 // Même règle que pronos.turf_prono côté serveur.
-const prono=x=>{const H=(x.top||[]).filter(h=>h.p),q=h=>(h.or||h.od)/h.od,b=etr(x)?H[0]:oeil(x)||H.slice(1,4).filter(h=>h.od>=3&&h.od<=(x.np<8?6:8)&&q(h)>=1.05).sort((a,b)=>q(b)-q(a))[0]||H.slice(0,2).sort((a,b)=>q(b)-q(a))[0];return{b,L:H.length?[H[0],...(b&&b!==H[0]?[b]:[]),...H.slice(1).filter(h=>h!==b)].slice(0,3):[]}};
+const prono=x=>{const H=(x.top||[]).filter(h=>h.p),q=h=>(h.or||h.od)/h.od,b=etr(x)?H[0]:oeil(x)||/ATTELE|MONTE/.test(x.disc)&&H[0]||H.slice(1,4).filter(h=>h.od>=3&&h.od<=(x.np<8?6:8)&&q(h)>=1.05).sort((a,b)=>q(b)-q(a))[0]||H.slice(0,2).sort((a,b)=>q(b)-q(a))[0];return{b,L:H.length?[H[0],...(b&&b!==H[0]?[b]:[]),...H.slice(1).filter(h=>h!==b)].slice(0,3):[]}};
 const cot=h=>h.od?`<b class="ct">${n(h.od,1)}</b>`:'';
 // Places payées : 3 dès 8 chevaux DÉCLARÉS, même s'il y a des non-partants ensuite (vérifié sur 31 courses du PMU).
 const nbP=x=>(x.nd||x.np)<8?2:3;
